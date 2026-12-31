@@ -1,0 +1,43 @@
+
+import heapq
+
+graph = {}
+
+n = int(input("Enter number of nodes: "))
+e = int(input("Enter number of edges: "))
+
+for i in range(n):
+    node = input("Enter node: ")
+    graph[node] = []
+
+print("Enter edges (from to cost):")
+
+for i in range(e):
+    u, v, cost = input().split()
+    graph[u].append((v, int(cost)))
+
+start = input("Enter starting node: ")
+goal = input("Enter goal node: ")
+
+queue = [(0, start, [start])]
+visited = set()
+
+while queue:
+    cost, node, path = heapq.heappop(queue)
+
+    if node in visited:
+        continue
+
+    visited.add(node)
+
+    if node == goal:
+        print("Shortest Path:", " -> ".join(path))
+        print("Minimum Cost:", cost)
+        break
+
+    for neighbour, weight in graph[node]:
+        if neighbour not in visited:
+            heapq.heappush(queue,
+                (cost + weight, neighbour, path + [neighbour]))
+else:
+    print("No path found")
